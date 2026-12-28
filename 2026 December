@@ -1,0 +1,55 @@
+/* This is for Lab 14, Q4
+Author: Vicenta Ortiz
+Date: Dec 2, 2026
+*/
+
+/* In C++ programming with an Arduino Board. 
+Object-oriented programming and classes used to calculate the area of a circle and rectangle. 
+*/
+
+class Shape{
+  public: 
+    virtual double calculateArea() = 0; 
+};
+
+class Circle : public Shape {
+  public: 
+    double radius; 
+    
+    double calculateArea() override{// override to update version during complie time. 
+      return 3.14 * radius * radius; // radius suare root times 3.14 = circle area
+    }
+  }; 
+    
+class Rectangle : public Shape {
+  public: 
+    double length_VO, width; 
+
+    double calculateArea() override{
+      return length_VO * width; // length time width = rectangle area
+    }
+}; 
+
+void setup() {
+  Serial.begin(9600); 
+
+  Circle c; 
+  c.radius = 7; 
+
+  Rectangle r; 
+  r.length_VO = 8; 
+  r.width = 9; 
+
+  Shape* shape = &c; 
+  Serial.print("Circle Area: "); 
+  Serial.println(shape -> calculateArea());
+
+  shape = &r; 
+  Serial.print("Rectangle Area: "); 
+  Serial.println(shape -> calculateArea()); 
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+
+}
